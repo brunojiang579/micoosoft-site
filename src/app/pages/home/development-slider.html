@@ -1,0 +1,27 @@
+<section class="slider" role="region" aria-roledescription="carousel" aria-label="Software development in five frames" (focusin)="onFocusIn()">
+  <div class="slider-tools">
+    <div class="tool-left">
+      <button #rotationButton class="pause" type="button" (pointerdown)="onPausePointerDown($event, rotationButton)" (click)="toggle($event)" [disabled]="reducedMotion()" [attr.aria-describedby]="reducedMotion() ? 'motion-note' : null">
+        <span aria-hidden="true">{{ paused() ? '▶' : 'Ⅱ' }}</span> {{ paused() ? 'Resume' : 'Pause' }}
+      </button>
+      @if (reducedMotion()) { <span class="motion-note" id="motion-note">Rotation is unavailable while reduced motion is on. Previous, Next, and slide selection remain available.</span> }
+    </div>
+    <div class="indicators" role="group" aria-label="Choose a slide">
+      @for (item of slides; track $index) {
+        <button class="dot" type="button" [attr.aria-label]="'Show slide ' + ($index + 1) + ': ' + item.title" [attr.aria-current]="$index === index() ? 'true' : null" (click)="chooseSlide($index)"></button>
+      }
+    </div>
+  </div>
+  <div class="art" aria-hidden="true" [innerHTML]="artwork[index()]"></div>
+  <div class="slide-copy" [attr.aria-live]="liveMode" aria-atomic="true">
+    <span class="slide-index">{{ count }}</span>
+    <h3>{{ slide.title }}</h3>
+    <p>{{ slide.description }}</p>
+    <div class="slide-bottom"><span class="credit">Draft illustration · original inline artwork</span>
+      <div class="controls">
+        <button class="arrow" type="button" aria-label="Previous slide" (click)="chooseSlide(index() - 1)">←</button>
+        <button class="arrow" type="button" aria-label="Next slide" (click)="chooseSlide(index() + 1)">→</button>
+      </div>
+    </div>
+  </div>
+</section>

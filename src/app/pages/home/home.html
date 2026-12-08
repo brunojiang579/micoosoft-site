@@ -1,0 +1,94 @@
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Software, made deliberate</div>
+      <h1>We build software<br />and help you decide<br />what to <em>build.</em></h1>
+      <p class="lede">
+        From a first technical decision to working software in your hands, bring the right people
+        around the problem and move it forward with clarity.
+      </p>
+      <div class="actions">
+        <a class="pill" routerLink="/contact"
+          >Start a conversation <span aria-hidden="true">↗</span></a
+        ><a class="textlink" routerLink="/how-we-work">See how we work <span>↓</span></a>
+      </div>
+      <p class="micro">For teams with someone accountable for the outcome.</p>
+    </div>
+    <div><div class="eyebrow slider-eyebrow">Ideas, systems, software</div><site-development-slider></site-development-slider></div>
+  </div>
+</section>
+<div class="strip"><div class="wrap strip-inner"><p>Build what matters. Know what comes next.</p><span>Clear scope &#183; Visible progress &#183; Your software, your repository</span></div></div>
+<section class="section"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Ways to work together</div><h2>Bring us the challenge.<br />We&#8217;ll find the right shape.</h2></div><p>Three proposed offers, each starting with a conversation about your goals and the people closest to the work.</p></div>
+  <div class="cards">
+      @for (offer of offers; track offer.num) {
+        <article class="card">
+          <div class="card-top">
+            <span class="icon">{{ offer.icon }}</span><span class="num"
+              >{{ offer.num }} — {{ offer.type }}</span
+            >
+          </div>
+          <span class="draft offer-draft">Proposed offer · owner approval pending</span>
+          <h3>{{ offer.name }}</h3>
+          <p>{{ offer.intro }}</p>
+          <dl>
+            <div>
+              <dt>You get</dt>
+              <dd>{{ offer.get }}</dd>
+            </div>
+            <div>
+              <dt>We start with</dt>
+              <dd>{{ offer.start }}</dd>
+            </div>
+          </dl>
+          <a routerLink="/services" class="textlink">Explore the offer <span>↗</span></a>
+        </article>
+      }
+    </div>
+    <a class="section-more" routerLink="/services">See all proposed services <span>↗</span></a>
+  </div>
+</section>
+<section class="section process">
+  <div class="wrap process-grid">
+    <div class="process-intro">
+      <div class="eyebrow">A considered process</div>
+      <h2>Small steps.<br />Useful momentum.</h2>
+      <p>
+        Each engagement has a clear next step, a regular view of progress, and one accountable
+        person on our side.
+      </p>
+      <a class="textlink" routerLink="/how-we-work">How we work <span>↗</span></a>
+    </div>
+    <div>
+      <site-process-steps></site-process-steps>
+      <div class="ownership">
+        <strong>You own the code and accounts.</strong> Commercial shape is agreed together:
+        project, retainer, or dedicated team.
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap about">
+    <div class="about-art"><span class="art-note">Built around the work, together</span></div>
+    <div class="about-copy">
+      <div class="eyebrow">A little about us</div>
+      <h2>Good software starts with listening.</h2>
+      <p class="placeholder">
+        <span class="draft">Draft · needs owner input</span><br />Company story, legal or trading
+        name, operating location, and the people visitors will meet are not yet confirmed.
+      </p>
+      <a class="textlink" routerLink="/about">About Micoosoft <span>↗</span></a>
+    </div>
+  </div>
+</section>
+<section class="closing">
+  <div class="wrap closing-inner">
+    <div>
+      <div class="eyebrow">Start with a conversation</div>
+      <h2>Have a problem worth solving?</h2>
+      <p>Share a little context and explore a possible next step.</p>
+    </div>
+    <a class="pill light" routerLink="/contact">Contact <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
