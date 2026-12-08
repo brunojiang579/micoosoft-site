@@ -1,5 +1,11 @@
 # Build log
 
+## Production build workflow Node.js 24 update
+
+- Updated `actions/checkout` and `actions/setup-node` to v7, which use the Node.js 24 action runtime, while preserving the project's Node.js 22 build version.
+- Added workflow-level `contents: read` permission.
+- YAML syntax was validated with Prettier, `git diff --check` passed, and `npm run build` succeeded.
+
 ## Visual mockup
 
 - Added `mockup/index.html`, a self-contained responsive visual mockup for the Phase 1 home experience.
