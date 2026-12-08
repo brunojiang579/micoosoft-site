@@ -1,0 +1,13 @@
+<div class="steps" [class.steps-large]="large()">
+  @for (step of steps; track step.number) {
+    <article class="step">
+      <span class="step-num">{{ step.number }} / {{ step.phase }}</span>
+      @if (large()) {
+        <h2>{{ step.title }}</h2>
+      } @else {
+        <h3>{{ step.title }}</h3>
+      }
+      <p>{{ step.description }}</p>
+    </article>
+  }
+</div>

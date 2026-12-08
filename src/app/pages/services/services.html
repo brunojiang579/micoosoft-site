@@ -1,0 +1,56 @@
+<section class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">Services · proposed</div>
+    <h1>Ways to move<br />the work forward.</h1>
+    <p class="lede">
+      These three offers are proposals based on the current product plan. Owner approval is pending.
+    </p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="cards service-cards">
+      @for (offer of offers; track offer.num) {
+        <article class="card">
+          <div class="card-top">
+            <span class="icon">{{ offer.icon }}</span><span class="num"
+              >{{ offer.num }} — {{ offer.type }}</span
+            >
+          </div>
+          <span class="draft offer-draft">Proposed offer · owner approval pending</span>
+          <h2>{{ offer.name }}</h2>
+          <p>{{ offer.intro }}</p>
+          <dl>
+            <div>
+              <dt>You get</dt>
+              <dd>{{ offer.get }}</dd>
+            </div>
+            <div>
+              <dt>We start with</dt>
+              <dd>{{ offer.start }}</dd>
+            </div>
+          </dl>
+          <a routerLink="/contact" class="textlink">Discuss a fit <span>↗</span></a>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+<section class="section process">
+  <div class="wrap split-note">
+    <div>
+      <div class="eyebrow">Commercial shape</div>
+      <h2>Agree scope together.</h2>
+    </div>
+    <p>
+      Work may be shaped as a project, retainer, or dedicated team. Scope is agreed in a
+      conversation. Rates have not been set.
+    </p>
+  </div>
+</section>
+<section class="contact-banner">
+  <div class="wrap">
+    <h2>Start with the problem.</h2>
+    <a class="pill" routerLink="/contact">Start a conversation <span>↗</span></a>
+  </div>
+</section>

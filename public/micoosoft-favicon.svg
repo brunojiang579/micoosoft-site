@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Micoosoft</title>
+  <path fill="#176b70" d="M15 4h34a11 11 0 0 1 11 11v34a11 11 0 0 1-11 11H15A11 11 0 0 1 4 49V15A11 11 0 0 1 15 4Z"/>
+  <path fill="#fff" d="M14 47V17h8l10 13 10-13h8v30h-9V31l-9 11-9-11v16z"/>
+  <circle cx="51" cy="49" r="4" fill="#d3f16b"/>
+</svg>
