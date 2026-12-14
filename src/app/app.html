@@ -9,6 +9,11 @@
       <a routerLink="/how-we-work" routerLinkActive="active">How we work</a>
       <a routerLink="/about" routerLinkActive="active">About</a>
       <a routerLink="/contact" routerLinkActive="active">Contact</a>
+      @if (auth.session(); as user) {
+        <a routerLink="/account">Hello, {{ user.fullName }}</a>
+      } @else {
+        <a routerLink="/sign-up" routerLinkActive="active">Sign Up</a>
+      }
     </nav>
     <a class="pill" routerLink="/contact">Start a conversation <span aria-hidden="true">↗</span></a>
   </div>
