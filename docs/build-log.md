@@ -31,6 +31,7 @@
 - Renamed `ProcessPage` to `HowWeWorkPage`.
 - `npm run build` succeeded. No tests were added or run.
 - Follow-up structure remains: the original primary pages are still co-located in `src/app/pages.ts`, process step markup is still duplicated, and templates remain inline there. Component-folder extraction and shared process-step rendering are not complete.
+
 ## Component extraction and shared process follow-up
 
 - Split the seven routed page components into descriptive folders under `src/app/pages/`, each with its own TypeScript component, external HTML template, and CSS file. Route imports continue to cover Home, Services, How we work, About, Contact, Privacy, and Terms.
@@ -42,15 +43,14 @@
 - Confirmed no application or build configuration references to public/favicon.ico; the three Micoosoft favicon links in src/index.html remain unchanged.
 - Removed the unused Angular CLI generated asset public/favicon.ico.
 -
-pm run build succeeded. No tests were added or run.
 
+pm run build succeeded. No tests were added or run.
 
 ## Development slider accessibility follow-up
 
 - Updated mockup/development-slider.html to keep the rotation control first in the carousel region and place the slide picker inside that region.
 - The slide content is the only live region: announcements are disabled during rotation and polite while paused, including manual changes; removed the separate live status region.
 - Focus entering the carousel pauses rotation. It remains paused until Resume is explicitly selected; reduced-motion still prevents autoplay.
-
 
 - Updated the standalone development slider per the latest Dev Manager review: removed aria-pressed while the visible Pause/Resume label changes, and preserved pre-focus autoplay state so the first pointer activation of Pause after focus-induced pausing remains paused. The user must activate Resume explicitly to restart; carousel control order, conditional polite live announcements, reduced-motion behavior, responsive layouts, and all five embedded draft illustrations remain intact. No tests were added or run.
 
@@ -63,11 +63,9 @@ pm run build succeeded. No tests were added or run.
 - Updated mockup/development-slider.html so reduced motion disables the rotation toggle and exposes a concise explanation linked with aria-describedby; Previous, Next, and the slide picker remain available.
 - Resume cannot claim rotation is running while reduced motion is active. Turning the preference off keeps the carousel stopped until the user explicitly selects Resume. Existing pointer-only click guard, keyboard Resume behavior, focus-induced pause, stable announcements, responsive layout, and five embedded draft SVG illustrations are retained. No tests were added or run.
 
-
 ## Slider focused-button pointer fix
 
 - Limited the pointer click suppression guard to pointer presses that move focus to the Pause/Resume button while rotation is running. Clicking the already-focused button now toggles normally, while mouse focus pause and keyboard Resume behavior remain intact. The standalone mockup remains separate from the production app; no tests were run.
-
 
 ## Production home development slider
 

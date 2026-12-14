@@ -1,7 +1,17 @@
 [
   { "id": "u1", "fullName": "Alex Morgan", "email": "alex@example.com", "password": "AlexDemo!1" },
-  { "id": "u2", "fullName": "Taylor Chen", "email": "taylor@example.com", "password": "TaylorDemo!2" },
-  { "id": "u3", "fullName": "Jordan Rivera", "email": "jordan@example.com", "password": "JordanDemo!3" },
+  {
+    "id": "u2",
+    "fullName": "Taylor Chen",
+    "email": "taylor@example.com",
+    "password": "TaylorDemo!2"
+  },
+  {
+    "id": "u3",
+    "fullName": "Jordan Rivera",
+    "email": "jordan@example.com",
+    "password": "JordanDemo!3"
+  },
   { "id": "u4", "fullName": "Sam Patel", "email": "sam@example.com", "password": "SamDemo!4" },
   { "id": "u5", "fullName": "Casey Kim", "email": "casey@example.com", "password": "CaseyDemo!5" }
 ]
