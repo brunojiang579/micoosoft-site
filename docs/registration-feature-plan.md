@@ -68,7 +68,7 @@ Header change, the only change to existing markup: add a **Sign up** link to the
 - **New visitor signing up:** As a new visitor, I want to create an account with my email address and a password I type twice, so that I can later sign in as a registered user. I also want to know immediately if that email is already registered, and to get from Sign Up to Sign In in one click if it is (or if I already have an account).
 - **Registered user signing in:** As a registered user, I want to sign in with my email address and password (regardless of the capitalisation of my email address), so that I can use the site as a signed-in user. If my credentials are wrong, I want one clear red message — without being told which part was wrong.
 - **Signed-in user changing password:** As a signed-in user, I want to prove I know my current password and set a new one (with confirmation), so that my password can be rotated without contacting anyone. If my current password is wrong, or my new passwords do not meet the rules or do not match, I want field-level errors that tell me what to fix.
-- **User hitting validation or mismatch errors:** As a user filling in any of these forms, I want every field (including passwords) to reject leading/trailing spaces instead of silently trimming them, email addresses to be treated case-insensitively, and mismatched/weak passwords and an already-registered email to be called out on the relevant field, so that I never submit a credential that differs from the one I think I entered.
+- **User hitting validation or mismatch errors:** As a user filling in any of these forms, I want every field (including passwords) to reject leading/trailing whitespace instead of silently trimming it, email addresses to be treated case-insensitively, and mismatched/weak passwords and an already-registered email to be called out on the relevant field, so that I never submit a credential that differs from the one I think I entered.
 
 ## User flows
 
@@ -107,7 +107,7 @@ Both preceding forms follow the contact-page pattern: one labelled field per row
 Shared definitions used by all three specifications:
 
 - **"Special character"** means any character that is not a letter (`A-Z`, `a-z`), not a digit (`0-9`), and not whitespace — for example `! @ # $ % ^ & * ( ) - _ = + [ ] { } ; : ' " , . < > / ? \ | ~`. Internal spaces in a password are allowed and count toward length, but a space does not count as the special character. *[Assumption A5 — for reviewer confirmation.]*
-- **Whitespace rule (every field, all three forms):** leading or trailing whitespace is a validation error, never silently trimmed away. Passwords are taken exactly as typed, so trimming them would change the credential the user thinks they set/entered. The username is checked on its raw value first; only after it passes (no edge whitespace, valid email) is it lower-cased and used for the registered-email check, registration, login, and (if it is ever sent) change-password account identification. Proposed wording: username — "Your email address must not start or end with a space."; passwords — "Your password must not start or end with a space." A value that is entirely whitespace counts as empty, so the required message is shown for it instead.
+- **Whitespace rule (every field, all three forms):** leading or trailing whitespace is a validation error, never silently trimmed away. Passwords are taken exactly as typed, so trimming them would change the credential the user thinks they set/entered. The username is checked on its raw value first; only after it passes (no edge whitespace, valid email) is it lower-cased and used for the registered-email check, registration, login, and (if it is ever sent) change-password account identification. Proposed wording: username — "Your email address must not start or end with whitespace."; passwords — "Your password must not start or end with whitespace." A value that is entirely whitespace counts as empty, so the required message is shown for it instead.
 - **Case rule:** emails/usernames are normalized to lower-case before lookup; passwords are compared exactly (case-sensitive) and are never lower-cased or trimmed.
 - **Proposed field error messages** (reviewer may reword; the rules are not negotiable) are tabulated per form below. Confirm-password matching is re-checked whenever either password field changes, the error sits on the confirm field, and it is only reported once both fields are non-empty; an empty confirm field reports "required" instead.
 
@@ -137,7 +137,7 @@ Proposed Sign Up field error messages:
 | --- | --- |
 | Username empty | Enter your email address. |
 | Username not a valid email | Enter a valid email address. |
-| Edge whitespace (any field) | As above — must not start or end with a space. |
+| Edge whitespace (any field) | As above — must not start or end with whitespace. |
 | Email already registered | This email address is already registered. Please sign in instead. |
 | Email check could not run | We could not check that email address. Please try again. |
 | Password empty (either password field) | Enter a password. / Enter your password again. |
@@ -190,7 +190,7 @@ Proposed Change Password field error messages:
 | --- | --- |
 | Current password empty | Enter your current password. |
 | Current password does not match the logged-in user | Your current password is incorrect. *[C5]* |
-| Edge whitespace (any field) | Your password must not start or end with a space. |
+| Edge whitespace (any field) | Your password must not start or end with whitespace. |
 | New password empty | Enter a new password. |
 | New password under 8 characters | Use at least 8 characters. |
 | New password with no special character | Include at least one special character. |
@@ -247,7 +247,7 @@ Tests are colocated `*.spec.ts` files (Vitest, as today), stubbing the mock auth
 **Validators / form model (all forms)**
 
 - Username: empty or all-whitespace → required; `not-an-email` → valid-email; ` user@example.com` and `user@example.com ` → whitespace error (rejected, never trimmed); valid address passes; mixed-case valid address passes and normalizes to lower-case for lookup.
-- Password (Sign Up, New Password, Confirm fields): 7 characters → length error, 8 characters passes length; no special character (letters/digits/internal space only) → special-character error; each of `!`, `@`, `#` satisfies it; leading/trailing space → whitespace error on *every* password field, including Current Password and Confirm New Password; internal space allowed; all-whitespace → required.
+- Password (Sign Up, New Password, Confirm fields): 7 characters → length error, 8 characters passes length; no special character (letters/digits/internal space only) → special-character error; each of `!`, `@`, `#` satisfies it; leading/trailing whitespace → whitespace error on *every* password field, including Current Password and Confirm New Password; internal space allowed; all-whitespace → required.
 - Confirm password (both pairs): empty → required; differs → mismatch on the confirm field; matches → passes; editing the first password after a match brings the mismatch back; editing confirm to match clears it. Password match is exact/case-sensitive (`Password1!` ≠ `password1!`).
 
 **Sign Up page**
