@@ -6,6 +6,10 @@ import { HowWeWorkPage } from './pages/how-we-work/how-we-work';
 import { PrivacyPage } from './pages/privacy/privacy';
 import { ServicesPage } from './pages/services/services';
 import { TermsPage } from './pages/terms/terms';
+import { SignUpPage } from './auth/sign-up';
+import { SignInPage } from './auth/sign-in';
+import { AccountPage } from './auth/account';
+import { signedInGuard } from './auth/signed-in.guard';
 
 export const routes: Routes = [
   { path: '', component: HomePage, title: 'Micoosoft ? Software, made deliberate', data: { description: 'Micoosoft builds software and helps teams decide what to build, with proposed delivery and consulting services.' } },
@@ -15,5 +19,8 @@ export const routes: Routes = [
   { path: 'contact', component: ContactPage, title: 'Contact ? Micoosoft', data: { description: 'Contact Micoosoft to discuss a software project or technical consulting. The current form is a non-sending prototype.' } },
   { path: 'privacy', component: PrivacyPage, title: 'Privacy ? Micoosoft', data: { description: 'Draft privacy information for the Micoosoft website, pending owner and legal review.' } },
   { path: 'terms', component: TermsPage, title: 'Terms ? Micoosoft', data: { description: 'Draft terms of use for the Micoosoft website, pending owner and legal review.' } },
+  { path: 'sign-up', component: SignUpPage, title: 'Sign up — Micoosoft', data: { description: 'Create a local prototype account.' } },
+  { path: 'sign-in', component: SignInPage, title: 'Sign in — Micoosoft', data: { description: 'Sign in to the local prototype.' } },
+  { path: 'account', component: AccountPage, canActivate: [signedInGuard], title: 'Account — Micoosoft', data: { description: 'View your local prototype profile and change your password.' } },
   { path: '**', redirectTo: '' },
 ];
