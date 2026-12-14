@@ -59,12 +59,12 @@ Explicit non-goals:
 
 The shared header (`src/app/app.html`) gains an auth area whose contents depend solely on whether a mock session exists (see "Session state specification"). The existing main-nav links (Services, How we work, About, Contact) and the "Start a conversation" pill render unchanged in both states; only the auth area switches.
 
-| Header auth area | Logged-out (no mock session) | Logged-in (mock session present) |
-| --- | --- | --- |
-| Sign Up link (`/sign-up`) | **Shown — the only auth link in the top header** | Hidden |
-| Sign In link (`/sign-in`) | **Hidden** — reached via "Already have an account? Sign In" on the Sign Up page (or direct URL / guard redirect) | Hidden |
-| Change Password link | **Hidden** — Change Password is a section on `/account`, reached via the greeting link | Hidden as a top-nav link; reached via the greeting link |
-| Greeting link | Not shown | **"Hello, \<fullName\>" shown, acting as a hyperlink to `/account`** (User Account: profile, Sign Out, Change Password section) |
+| Header auth area          | Logged-out (no mock session)                                                                                     | Logged-in (mock session present)                                                                                                |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Sign Up link (`/sign-up`) | **Shown — the only auth link in the top header**                                                                 | Hidden                                                                                                                          |
+| Sign In link (`/sign-in`) | **Hidden** — reached via "Already have an account? Sign In" on the Sign Up page (or direct URL / guard redirect) | Hidden                                                                                                                          |
+| Change Password link      | **Hidden** — Change Password is a section on `/account`, reached via the greeting link                           | Hidden as a top-nav link; reached via the greeting link                                                                         |
+| Greeting link             | Not shown                                                                                                        | **"Hello, \<fullName\>" shown, acting as a hyperlink to `/account`** (User Account: profile, Sign Out, Change Password section) |
 
 Rules:
 
@@ -79,11 +79,11 @@ Rules:
 
 ## Proposed routes and header change
 
-| Route | Page | Title (following existing pattern) |
-| --- | --- | --- |
-| `/sign-up` | Sign Up | `Sign up — Micoosoft` |
-| `/sign-in` | Sign In | `Sign in — Micoosoft` |
-| `/account` | User Account (profile, Sign Out, Change Password section) | `Your account — Micoosoft` |
+| Route      | Page                                                      | Title (following existing pattern) |
+| ---------- | --------------------------------------------------------- | ---------------------------------- |
+| `/sign-up` | Sign Up                                                   | `Sign up — Micoosoft`              |
+| `/sign-in` | Sign In                                                   | `Sign in — Micoosoft`              |
+| `/account` | User Account (profile, Sign Out, Change Password section) | `Your account — Micoosoft`         |
 
 The standalone `/change-password` route proposed in the previous version of this plan is superseded: Change Password is now a form/section on the User Account page at `/account` (proposed route — the `/account/change-password` alternative is open question **H4**). The header change, the only change to existing markup beyond the auth area described above, is: add the dynamic auth area to the main nav (Sign Up link after Contact when logged out; greeting link when logged in). The "Start a conversation" pill stays as the contact call to action.
 
@@ -111,7 +111,7 @@ The mock needs just enough session state for the header greeting, the `/account`
 
 **Guard:**
 
-- `/account` (profile + Sign Out + Change Password section) is reachable **only when logged in**. A visitor with no session who requests `/account` directly is redirected to `/sign-in`. *[Assumption — flagged as open question H5 for Dev Manager/owner confirmation; redirecting to Sign In is the proposal, since logged-out users have no Sign In header link to find it by.]* The guard also covers any future `/account` sub-route if H4 chooses `/account/change-password`.
+- `/account` (profile + Sign Out + Change Password section) is reachable **only when logged in**. A visitor with no session who requests `/account` directly is redirected to `/sign-in`. _[Assumption — flagged as open question H5 for Dev Manager/owner confirmation; redirecting to Sign In is the proposal, since logged-out users have no Sign In header link to find it by.]_ The guard also covers any future `/account` sub-route if H4 chooses `/account/change-password`.
 - In the mockup (before implementation), the guard is represented as a described state/flow, not enforced — the standalone previews are for design review.
 
 **Lifetime:** the session lives in memory for the page's lifetime (SPA navigation preserves it; a page reload clears it and restores the logged-out header). Persisting it (e.g. `localStorage`) is open question **H6/A3** — not proposed for this mock phase.
@@ -144,15 +144,15 @@ Where the session lives in code (implementation detail for Dev Manager confirmat
 1. Visitor clicks **Sign up** in the header (the only auth link when logged out) or arrives by direct URL and lands on `/sign-up`.
 2. Visitor fills in **Full Name**, username (email), password, and confirm password. Field-by-field rules are in the Sign Up specification below.
 3. An automated (asynchronous, latency-simulated) check confirms the email is not already registered. Already-registered users are pointed to Sign In.
-4. Visitor submits with **Sign up**. On success the mock service registers the full name, normalized email, and password (in memory only, see the mock service section). *[Open question H1/A2: proposal — redirect to `/sign-in` with a confirmation notice, e.g. "Account created. Please sign in.", and the username prefilled, creating **no** session. Alternative — auto-sign-in: set the session from the registration response and switch the header to the greeting.]*
-5. **Cancel** clears the form and returns to the previous page, or home (`/`) if there is no safe previous page. *[Assumption A4.]*
+4. Visitor submits with **Sign up**. On success the mock service registers the full name, normalized email, and password (in memory only, see the mock service section). _[Open question H1/A2: proposal — redirect to `/sign-in` with a confirmation notice, e.g. "Account created. Please sign in.", and the username prefilled, creating **no** session. Alternative — auto-sign-in: set the session from the registration response and switch the header to the greeting.]_
+5. **Cancel** clears the form and returns to the previous page, or home (`/`) if there is no safe previous page. _[Assumption A4.]_
 6. A line under the buttons, "Already have an account? Sign In", links to `/sign-in` — for a logged-out visitor this is the way to reach Sign In.
 
 ### Sign in
 
 1. Visitor reaches `/sign-in` from the "Already have an account? Sign In" cross-link on the Sign Up page, by direct URL, or via the `/account` guard redirect. (There is deliberately no Sign In link in the logged-out top header.)
 2. Visitor enters username and password, then submits with **Log in**. Submission calls the mock login service.
-3. On success the app stores the returned profile (`{ id, fullName, email }`) as the session, so the header immediately switches from the Sign Up link to "Hello, \<fullName\>", and lands the user per *[open question A1 — revised: home (`''`) or `/account`; proposal home, since the header now communicates the signed-in state on every page]*.
+3. On success the app stores the returned profile (`{ id, fullName, email }`) as the session, so the header immediately switches from the Sign Up link to "Hello, \<fullName\>", and lands the user per _[open question A1 — revised: home (`''`) or `/account`; proposal home, since the header now communicates the signed-in state on every page]_.
 4. On failure (unknown email or wrong password) the exact red message `Username and Password don't match` is shown, no session is set, and the header remains in its logged-out state. Nothing reveals which half was wrong.
 5. **Cancel** clears the form and returns as on Sign Up.
 6. A line under the buttons, "Not registered yet? Sign Up", links to `/sign-up`.
@@ -166,7 +166,7 @@ Where the session lives in code (implementation detail for Dev Manager confirmat
 4. On success the mock service replaces that user's password (in memory only). What the user sees next — a confirmation notice staying on `/account`, a return home, or forced re-sign-in — is open question **H2/C2** (proposal: confirmation notice on `/account`, stay signed in). The mockup must show a success state; the destination is not decided by this plan.
 5. On failure: a wrong current password is reported on the Current Password field (proposed wording in the specification; final wording is C5); new-password complexity/match problems are field errors as in Sign Up. The stored password is unchanged unless every check passes, and the session/header are unchanged.
 6. **Sign Out** clears the session locally (no mock call — see "Mock backend and data"), restores the logged-out header, and leaves `/account` (landing per H5).
-7. **Cancel** (on the Change Password section) clears that form and returns as on Sign Up/Sign In (previous page or home). *[Assumption A4, extended by C4.]* There is no Sign Up/Sign In cross-link on this page (the user is already signed in).
+7. **Cancel** (on the Change Password section) clears that form and returns as on Sign Up/Sign In (previous page or home). _[Assumption A4, extended by C4.]_ There is no Sign Up/Sign In cross-link on this page (the user is already signed in).
 
 ## Structured specification
 
@@ -174,7 +174,7 @@ Both preceding forms follow the contact-page pattern: one labelled field per row
 
 Shared definitions used by all specifications:
 
-- **"Special character"** means any character that is not a letter (`A-Z`, `a-z`), not a digit (`0-9`), and not whitespace — for example `! @ # $ % ^ & * ( ) - _ = + [ ] { } ; : ' " , . < > / ? \ | ~`. Internal spaces in a password are allowed and count toward length, but a space does not count as the special character. *[Assumption A5 — for reviewer confirmation.]*
+- **"Special character"** means any character that is not a letter (`A-Z`, `a-z`), not a digit (`0-9`), and not whitespace — for example `! @ # $ % ^ & * ( ) - _ = + [ ] { } ; : ' " , . < > / ? \ | ~`. Internal spaces in a password are allowed and count toward length, but a space does not count as the special character. _[Assumption A5 — for reviewer confirmation.]_
 - **Whitespace rule (every field, all forms — Full Name included):** leading or trailing whitespace is a validation error, never silently trimmed away. Passwords are taken exactly as typed, so trimming them would change the credential the user thinks they set/entered. The username is checked on its raw value first; only after it passes (no edge whitespace, valid email) is it lower-cased and used for the registered-email check, registration, login, and (if it is ever sent) change-password account identification. Proposed wording: Full Name — "Your full name must not start or end with whitespace."; username — "Your email address must not start or end with whitespace."; passwords — "Your password must not start or end with whitespace." A value that is entirely whitespace counts as empty, so the required message is shown for it instead. **Internal spaces are allowed** where they make sense (Full Name: "Mary Jane Watson"; passwords) — only leading/trailing whitespace is rejected.
 - **Case rule:** emails/usernames are normalized to lower-case before lookup; passwords are compared exactly (case-sensitive) and are never lower-cased or trimmed. Full Name is **not** case-normalized: it is stored and displayed exactly as typed (after passing the no-edge-whitespace rule, so there is nothing to trim).
 - **Greeting rule:** the logged-in header greeting is exactly `Hello, <fullName>` using the session's `fullName` **verbatim** — no trimming, re-casing, shortening, or fallback transformation (fallback for a missing/empty `fullName` is open question H3). Because Sign Up rejects edge whitespace in Full Name, the verbatim value never renders with stray edge spaces.
@@ -187,12 +187,12 @@ Shared definitions used by all specifications:
 - **Entry points:** header **Sign up** link (the only auth link shown when logged out); "Not registered yet? Sign Up" cross-link on `/sign-in`; direct URL.
 - **Fields:**
 
-  | Field | Label | Input type / autocomplete | Rules |
-  | --- | --- | --- | --- |
-  | Full Name | `Full name` | `type="text"`, `autocomplete="name"` | **Required**; no leading/trailing whitespace (global rule — rejected, never trimmed); internal spaces allowed; stored and later displayed (header greeting, User Account profile) **exactly as typed** |
-  | Username | `Username (email address)` | `type="email"`, `autocomplete="email"` | Required; valid email format; no leading/trailing whitespace (global rule); case-insensitive (normalized to lower-case after sync validation); asynchronous already-registered check (below) |
-  | Password | `Password` | `type="password"`, `autocomplete="new-password"` | Required; minimum 8 characters; at least one special character; no leading/trailing whitespace; case-sensitive, taken exactly as typed |
-  | Confirm Password | `Confirm password` | `type="password"`, `autocomplete="new-password"` | Required; no leading/trailing whitespace; must match Password exactly (case-sensitive equality) |
+  | Field            | Label                      | Input type / autocomplete                        | Rules                                                                                                                                                                                                  |
+  | ---------------- | -------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+  | Full Name        | `Full name`                | `type="text"`, `autocomplete="name"`             | **Required**; no leading/trailing whitespace (global rule — rejected, never trimmed); internal spaces allowed; stored and later displayed (header greeting, User Account profile) **exactly as typed** |
+  | Username         | `Username (email address)` | `type="email"`, `autocomplete="email"`           | Required; valid email format; no leading/trailing whitespace (global rule); case-insensitive (normalized to lower-case after sync validation); asynchronous already-registered check (below)           |
+  | Password         | `Password`                 | `type="password"`, `autocomplete="new-password"` | Required; minimum 8 characters; at least one special character; no leading/trailing whitespace; case-sensitive, taken exactly as typed                                                                 |
+  | Confirm Password | `Confirm password`         | `type="password"`, `autocomplete="new-password"` | Required; no leading/trailing whitespace; must match Password exactly (case-sensitive equality)                                                                                                        |
 
 - **Actions:** **Sign up** (`type="submit"`) and **Cancel** (`type="button"`, never submits; clears the form or navigates back — A4).
 - **Validation (per field):** as in the table. Full Name: required → no edge whitespace (internal spaces fine; not email-format-checked, not length-checked beyond required — any further rule is for the reviewer, none is proposed). Username: required → no edge whitespace → valid email format → async availability. Password: required → no edge whitespace → 8+ characters → 1+ special character. Confirm: required → no edge whitespace → exact match with Password.
@@ -203,19 +203,19 @@ Shared definitions used by all specifications:
 
 Proposed Sign Up field error messages:
 
-| Problem | Message |
-| --- | --- |
-| Full Name empty | Enter your full name. |
-| Full Name edge whitespace | Your full name must not start or end with whitespace. |
-| Username empty | Enter your email address. |
-| Username not a valid email | Enter a valid email address. |
-| Edge whitespace (username/passwords) | As above — must not start or end with whitespace. |
-| Email already registered | This email address is already registered. Please sign in instead. |
-| Email check could not run | We could not check that email address. Please try again. |
-| Password empty (either password field) | Enter a password. / Enter your password again. |
-| Password under 8 characters | Use at least 8 characters. |
-| Password with no special character | Include at least one special character. |
-| Confirm password differs | Passwords do not match. |
+| Problem                                | Message                                                           |
+| -------------------------------------- | ----------------------------------------------------------------- |
+| Full Name empty                        | Enter your full name.                                             |
+| Full Name edge whitespace              | Your full name must not start or end with whitespace.             |
+| Username empty                         | Enter your email address.                                         |
+| Username not a valid email             | Enter a valid email address.                                      |
+| Edge whitespace (username/passwords)   | As above — must not start or end with whitespace.                 |
+| Email already registered               | This email address is already registered. Please sign in instead. |
+| Email check could not run              | We could not check that email address. Please try again.          |
+| Password empty (either password field) | Enter a password. / Enter your password again.                    |
+| Password under 8 characters            | Use at least 8 characters.                                        |
+| Password with no special character     | Include at least one special character.                           |
+| Confirm password differs               | Passwords do not match.                                           |
 
 ### A/C. Sign In specification
 
@@ -224,59 +224,59 @@ Proposed Sign Up field error messages:
 - **Entry points:** "Already have an account? Sign In" cross-link on `/sign-up` (the primary logged-out route — there is **no** Sign In header link when logged out); direct URL; redirect target when `/account` is reached while signed out (proposal H5).
 - **Fields:**
 
-  | Field | Label | Input type / autocomplete | Rules |
-  | --- | --- | --- | --- |
-  | Username | `Username (email address)` | `type="email"`, `autocomplete="email"` | Required; valid email format; no leading/trailing whitespace (global rule); **case-insensitive** (lower-cased for lookup) |
-  | Password | `Password` | `type="password"`, `autocomplete="current-password"` | Required; no leading/trailing whitespace (global rule); **case-sensitive** — taken exactly as typed |
+  | Field    | Label                      | Input type / autocomplete                            | Rules                                                                                                                     |
+  | -------- | -------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+  | Username | `Username (email address)` | `type="email"`, `autocomplete="email"`               | Required; valid email format; no leading/trailing whitespace (global rule); **case-insensitive** (lower-cased for lookup) |
+  | Password | `Password`                 | `type="password"`, `autocomplete="current-password"` | Required; no leading/trailing whitespace (global rule); **case-sensitive** — taken exactly as typed                       |
 
 - **Actions:** **Log in** (`type="submit"`) and **Cancel** (`type="button"`; clears the form or navigates back — A4).
 - **Validation:** both fields required, username valid email format, edge whitespace rejected on both. Field problems are shown as field errors (empty → "Enter your email address." / "Enter a password."; malformed email → "Enter a valid email address."; edge whitespace → the whitespace messages above) and the service is not called in that case. Sign-in does **not** re-apply the sign-up strength rules (length, special character): an old or seed password that breaks today's rules can still sign in; anything wrong at the service comes back as the one mismatch message.
 - **Async / latency behaviour:** on submit (only after synchronous validation passes) the page calls the mocked authentication API (`POST /auth/login`) with simulated latency; the submit control shows a pending state and should not allow a duplicate submit while the call is in flight.
-- **Success state:** mock service confirms the (normalized-email, exact-password) pair and returns the user profile `{ id, fullName, email }` (never the password). The app stores that profile as the session, so the shared header **dynamically switches** — Sign Up link hidden, "Hello, \<fullName\>" link shown — and redirects per *[open question A1, revised: home (`''`) proposed; `/account` is the alternative now that an account page exists]*.
-- **Error states:** for an unknown email *and* for a wrong password alike, show exactly `Username and Password don't match` in red, in a `role="alert"` region at the top of the form (see "Accessibility" for focus handling). No field-level hint about which part was wrong — the red mismatch message therefore means only "no such email/password pair". A failed sign-in sets **no session** and leaves the header in its logged-out state.
+- **Success state:** mock service confirms the (normalized-email, exact-password) pair and returns the user profile `{ id, fullName, email }` (never the password). The app stores that profile as the session, so the shared header **dynamically switches** — Sign Up link hidden, "Hello, \<fullName\>" link shown — and redirects per _[open question A1, revised: home (`''`) proposed; `/account` is the alternative now that an account page exists]_.
+- **Error states:** for an unknown email _and_ for a wrong password alike, show exactly `Username and Password don't match` in red, in a `role="alert"` region at the top of the form (see "Accessibility" for focus handling). No field-level hint about which part was wrong — the red mismatch message therefore means only "no such email/password pair". A failed sign-in sets **no session** and leaves the header in its logged-out state.
 - **Cross-links / navigation:** "Not registered yet? Sign Up" → `/sign-up`. Cancel per A4.
 
 ### D. User Account & Change Password specification
 
 - **Purpose:** give a signed-in user one account page showing their basic profile, a way to end the mock session (Sign Out), and the Change Password form — reached by clicking "Hello, \<fullName\>" in the header.
-- **Route/page:** `/account`, title `Your account — Micoosoft` *(proposal — `/account/change-password` is the H4 alternative; pick one before UI/UX: whichever wins, Sign Out and the profile stay on the User Account page and Change Password is a section of it or its sub-page per H4)*.
+- **Route/page:** `/account`, title `Your account — Micoosoft` _(proposal — `/account/change-password` is the H4 alternative; pick one before UI/UX: whichever wins, Sign Out and the profile stay on the User Account page and Change Password is a section of it or its sub-page per H4)_.
 - **Entry points:** the header greeting link when logged in (primary); direct URL when logged in. Signed-out direct requests hit the guard (redirect to `/sign-in`, proposal H5 — see "Session state specification").
 - **Page contents:**
 
-  | Region | Contents | Rules |
-  | --- | --- | --- |
-  | Profile details | The session user's **full name** and **email** (e.g. a definition list: "Full name — …", "Email — …") | Rendered from the session profile only; **never the password** (the session holds none). Full name shown verbatim. Heading should greet or name the account, e.g. "Your account". |
-  | Sign Out | **Sign Out** button (`type="button"`) | Clears the mock session locally (no mock logout call — see mock contract), restores the logged-out header, and leaves the page (landing per H5, proposal home). Must never submit the Change Password form. |
-  | Change Password section | The form below (Current / New / Confirm New + **Update Password** / **Cancel**) | Acts on the **session user** (see fields). Section heading distinct from the page heading, e.g. "Change password". |
+  | Region                  | Contents                                                                                              | Rules                                                                                                                                                                                                       |
+  | ----------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | Profile details         | The session user's **full name** and **email** (e.g. a definition list: "Full name — …", "Email — …") | Rendered from the session profile only; **never the password** (the session holds none). Full name shown verbatim. Heading should greet or name the account, e.g. "Your account".                           |
+  | Sign Out                | **Sign Out** button (`type="button"`)                                                                 | Clears the mock session locally (no mock logout call — see mock contract), restores the logged-out header, and leaves the page (landing per H5, proposal home). Must never submit the Change Password form. |
+  | Change Password section | The form below (Current / New / Confirm New + **Update Password** / **Cancel**)                       | Acts on the **session user** (see fields). Section heading distinct from the page heading, e.g. "Change password".                                                                                          |
 
 - **Change Password fields** (tied explicitly to the logged-in session user: "must match the logged-in user's password" means the user identified by the session `{ id, fullName, email }`, verified by the mock service against its in-memory store):
 
-  | Field | Label | Input type / autocomplete | Rules |
-  | --- | --- | --- | --- |
-  | Current Password | `Current password` | `type="password"`, `autocomplete="current-password"` | Required; no leading/trailing whitespace (global rule); case-sensitive, exactly as typed; **must match the session user's password** (verified via the mock API — below) |
-  | New Password | `New password` | `type="password"`, `autocomplete="new-password"` | Required; standard complexity: minimum 8 characters and at least one special character; no leading/trailing whitespace (global rule); case-sensitive |
-  | Confirm New Password | `Confirm new password` | `type="password"`, `autocomplete="new-password"` | Required; no leading/trailing whitespace (global rule); must match New Password exactly (case-sensitive equality) |
+  | Field                | Label                  | Input type / autocomplete                            | Rules                                                                                                                                                                    |
+  | -------------------- | ---------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+  | Current Password     | `Current password`     | `type="password"`, `autocomplete="current-password"` | Required; no leading/trailing whitespace (global rule); case-sensitive, exactly as typed; **must match the session user's password** (verified via the mock API — below) |
+  | New Password         | `New password`         | `type="password"`, `autocomplete="new-password"`     | Required; standard complexity: minimum 8 characters and at least one special character; no leading/trailing whitespace (global rule); case-sensitive                     |
+  | Confirm New Password | `Confirm new password` | `type="password"`, `autocomplete="new-password"`     | Required; no leading/trailing whitespace (global rule); must match New Password exactly (case-sensitive equality)                                                        |
 
 - **Actions:** **Update Password** (`type="submit"`) and **Cancel** (`type="button"`, never submits; clears the form or navigates back — A4/C4).
 - **Validation:** Current Password: required → no edge whitespace → (on submit) verified against the session user's stored mock password via the mock API; a mismatch is reported on the Current Password field and nothing is changed. New Password: required → no edge whitespace → 8+ characters → 1+ special character (same complexity as Sign Up). Confirm New Password: required → no edge whitespace → exact match with New Password, re-checked whenever either new-password field changes. Whether the new password may equal the current password is open question C6 (proposal: allow unless owner/Dev Manager decide otherwise; it is not in the owner's stated rules).
 - **Async / latency behaviour:** the current-password verification and the update happen in one mock API call (`POST /auth/change-password`) with simulated latency (see mock contract); synchronous field rules run first and the API is not called while they fail. The Update Password control shows a pending state and should not allow a duplicate submit while the call is in flight. The mock service re-verifies the current password and the new-password rules before changing anything, so a stale or bypassed client check still cannot change the password.
 - **Success state:** mock service replaces the session user's password in its in-memory copy (old password stops working for this mock session; the new password works for a subsequent mock sign-in). The session itself is unchanged (same user, still signed in). User-visible result (confirmation notice on `/account`, landing page, or forced re-sign-in) is **open question H2/C2** — the mockup must include a success state, but this plan does not decide the destination.
-- **Error states:** current-password mismatch → field error on Current Password, e.g. proposed "Your current password is incorrect." *[Wording: C5.]*; new-password problems → the Sign Up password messages ("Use at least 8 characters.", "Include at least one special character.", edge-whitespace message) on New Password; mismatch → "Passwords do not match." on Confirm New Password; service failure → a form-level polite alert (e.g. "We could not update your password. Please try again.") with the stored password unchanged. In all error states the form keeps the user's typed values except where a security/usability choice is later agreed (e.g. clearing only Current Password — not proposed here) and the header/session are unchanged.
+- **Error states:** current-password mismatch → field error on Current Password, e.g. proposed "Your current password is incorrect." _[Wording: C5.]_; new-password problems → the Sign Up password messages ("Use at least 8 characters.", "Include at least one special character.", edge-whitespace message) on New Password; mismatch → "Passwords do not match." on Confirm New Password; service failure → a form-level polite alert (e.g. "We could not update your password. Please try again.") with the stored password unchanged. In all error states the form keeps the user's typed values except where a security/usability choice is later agreed (e.g. clearing only Current Password — not proposed here) and the header/session are unchanged.
 - **Cross-links / navigation:** no Sign Up/Sign In cross-link on `/account` (the user is signed in; the header greeting is the way back). Cancel returns as on the other forms (A4/C4). Sign Out per H5.
 
 Proposed Change Password field error messages:
 
-| Problem | Message |
-| --- | --- |
-| Current password empty | Enter your current password. |
-| Current password does not match the session user | Your current password is incorrect. *[C5]* |
-| Edge whitespace (any field) | Your password must not start or end with whitespace. |
-| New password empty | Enter a new password. |
-| New password under 8 characters | Use at least 8 characters. |
-| New password with no special character | Include at least one special character. |
-| Confirm new password empty | Enter your new password again. |
-| Confirm new password differs | Passwords do not match. |
-| Update could not run (mock service error) | We could not update your password. Please try again. |
+| Problem                                          | Message                                              |
+| ------------------------------------------------ | ---------------------------------------------------- |
+| Current password empty                           | Enter your current password.                         |
+| Current password does not match the session user | Your current password is incorrect. _[C5]_           |
+| Edge whitespace (any field)                      | Your password must not start or end with whitespace. |
+| New password empty                               | Enter a new password.                                |
+| New password under 8 characters                  | Use at least 8 characters.                           |
+| New password with no special character           | Include at least one special character.              |
+| Confirm new password empty                       | Enter your new password again.                       |
+| Confirm new password differs                     | Passwords do not match.                              |
+| Update could not run (mock service error)        | We could not update your password. Please try again. |
 
 ## Mock backend and data
 
@@ -284,13 +284,13 @@ A local Angular service mimics REST calls so the pages are written against the c
 
 Proposed contract (paths are logical — nothing is called over the network in this phase). All flows: emails are normalized (lower-cased) for lookup/storage after client sync validation; the service also normalizes defensively. Passwords are compared/stored exactly as typed in the mock and are **never returned in any response** — `register` and `login` return the user **profile** `{ id, fullName, email }`, which is exactly what the session holds. The UI labels the email field "Username (email address)"; the stored/contract field name is `email` everywhere (seed, requests, responses), per the owner's user shape E.
 
-| Call | Used by | Request | Success | Failure |
-| --- | --- | --- | --- | --- |
-| `GET /auth/check-email?email=…` | Sign Up (async check) | `email` query parameter — normalized (lower-cased) address | `200 { "email": "…", "registered": true \| false }` | `422 { "error": "invalid_email" }` if malformed (client should pre-validate and never call it that way); service error → client shows "could not check" and blocks submit |
-| `POST /auth/register` | Sign Up (submit) | `{ "fullName": "…", "email": "…", "password": "…" }` — full name verbatim (already passed the no-edge-whitespace rule), email normalized | `201 { "id": "…", "fullName": "…", "email": "…" }` (profile only — never echoes the password; the app sets a session from it only if H1 chooses auto-sign-in) | `409 { "error": "email_already_registered" }` (any casing); `400` for validation problems the service re-checks (Full Name whitespace, email format, password complexity) |
-| `POST /auth/login` | Sign In (submit) | `{ "email": "…", "password": "…" }` | `200 { "id": "…", "fullName": "…", "email": "…" }` (profile only — the app stores it as the session and the header switches to the greeting) | `401 { "error": "invalid_credentials" }` for unknown email and wrong password alike → client shows the exact red `Username and Password don't match`, sets no session, header unchanged |
-| `POST /auth/change-password` | User Account (Change Password submit) | `{ "currentPassword": "…", "newPassword": "…" }` — proposal: the mock service identifies the user from its in-memory session (set by `login`) *[C3, revised — see open questions]*; a real API would derive the user from an authenticated session/token instead | `200 { "id": "…", "fullName": "…", "email": "…" }` (profile only — never echoes any password); the stored password for the session user is replaced in the in-memory copy; the session itself is unchanged | `401 { "error": "invalid_current_password" }` if the current password does not match the session user (nothing changes); `400` for validation problems the service re-checks (whitespace on any password, new-password complexity); `401 { "error": "no_session" }` if there is no signed-in mock user (client/guard should prevent reaching this); service error → client shows "could not update" |
-| *(none)* Sign Out | User Account (Sign Out button) | — | Local only: the app/service clears the in-memory session; the header re-renders logged-out and `/account` is guarded again | — |
+| Call                            | Used by                               | Request                                                                                                                                                                                                                                                          | Success                                                                                                                                                                                                    | Failure                                                                                                                                                                                                                                                                                                                                                                                             |
+| ------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /auth/check-email?email=…` | Sign Up (async check)                 | `email` query parameter — normalized (lower-cased) address                                                                                                                                                                                                       | `200 { "email": "…", "registered": true \| false }`                                                                                                                                                        | `422 { "error": "invalid_email" }` if malformed (client should pre-validate and never call it that way); service error → client shows "could not check" and blocks submit                                                                                                                                                                                                                           |
+| `POST /auth/register`           | Sign Up (submit)                      | `{ "fullName": "…", "email": "…", "password": "…" }` — full name verbatim (already passed the no-edge-whitespace rule), email normalized                                                                                                                         | `201 { "id": "…", "fullName": "…", "email": "…" }` (profile only — never echoes the password; the app sets a session from it only if H1 chooses auto-sign-in)                                              | `409 { "error": "email_already_registered" }` (any casing); `400` for validation problems the service re-checks (Full Name whitespace, email format, password complexity)                                                                                                                                                                                                                           |
+| `POST /auth/login`              | Sign In (submit)                      | `{ "email": "…", "password": "…" }`                                                                                                                                                                                                                              | `200 { "id": "…", "fullName": "…", "email": "…" }` (profile only — the app stores it as the session and the header switches to the greeting)                                                               | `401 { "error": "invalid_credentials" }` for unknown email and wrong password alike → client shows the exact red `Username and Password don't match`, sets no session, header unchanged                                                                                                                                                                                                             |
+| `POST /auth/change-password`    | User Account (Change Password submit) | `{ "currentPassword": "…", "newPassword": "…" }` — proposal: the mock service identifies the user from its in-memory session (set by `login`) _[C3, revised — see open questions]_; a real API would derive the user from an authenticated session/token instead | `200 { "id": "…", "fullName": "…", "email": "…" }` (profile only — never echoes any password); the stored password for the session user is replaced in the in-memory copy; the session itself is unchanged | `401 { "error": "invalid_current_password" }` if the current password does not match the session user (nothing changes); `400` for validation problems the service re-checks (whitespace on any password, new-password complexity); `401 { "error": "no_session" }` if there is no signed-in mock user (client/guard should prevent reaching this); service error → client shows "could not update" |
+| _(none)_ Sign Out               | User Account (Sign Out button)        | —                                                                                                                                                                                                                                                                | Local only: the app/service clears the in-memory session; the header re-renders logged-out and `/account` is guarded again                                                                                 | —                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 **Sign Out needs no mock call.** Proposal: Sign Out is purely local session clearing — there is no server-side session to invalidate in this mock, so no `POST /auth/logout` endpoint is needed. (A real API would invalidate a token server-side; that belongs to the future API plan.)
 
@@ -300,11 +300,36 @@ Service methods mirror the calls: `checkEmail(email)`, `register({ fullName, ema
 
 ```json
 [
-  { "id": "user-1", "fullName": "User One", "email": "user1@example.com", "password": "Password1!" },
-  { "id": "user-2", "fullName": "User Two", "email": "user2@example.com", "password": "Password2@" },
-  { "id": "user-3", "fullName": "User Three", "email": "user3@example.com", "password": "Password3#" },
-  { "id": "user-4", "fullName": "User Four", "email": "user4@example.com", "password": "Password4$" },
-  { "id": "user-5", "fullName": "User Five", "email": "user5@example.com", "password": "Password5%" }
+  {
+    "id": "user-1",
+    "fullName": "User One",
+    "email": "user1@example.com",
+    "password": "Password1!"
+  },
+  {
+    "id": "user-2",
+    "fullName": "User Two",
+    "email": "user2@example.com",
+    "password": "Password2@"
+  },
+  {
+    "id": "user-3",
+    "fullName": "User Three",
+    "email": "user3@example.com",
+    "password": "Password3#"
+  },
+  {
+    "id": "user-4",
+    "fullName": "User Four",
+    "email": "user4@example.com",
+    "password": "Password4$"
+  },
+  {
+    "id": "user-5",
+    "fullName": "User Five",
+    "email": "user5@example.com",
+    "password": "Password5%"
+  }
 ]
 ```
 
@@ -313,8 +338,8 @@ Service methods mirror the calls: `checkEmail(email)`, `register({ fullName, ema
 Rules for the file:
 
 - **Prototype-only warning:** these 5 dummy users and their plaintext passwords are NOT production credentials and must never be reused as a production auth pattern. Real credentials must never be put in this file.
-- Emails are fictional `example.com` addresses, stored lower-case, with stable dummy `id`s; lookups normalize to lower-case anyway. Every seed user has a non-empty `fullName` (the greeting needs one — see H3 for the legacy/missing case). Seed passwords should satisfy the sign-up strength rules so manual testing is consistent. *[A9: owner/Dev Manager to confirm these placeholders, including the full names, or supply preferred demo values (still fictional, still mock-only).]*
-- This is replaceable test data: editing the file changes who can sign in. New registrations and password changes during a session are applied to an in-memory copy only and are lost on page reload; the JSON file itself is never written to. *[Assumptions A7 (registrations) and C7 (password changes, same treatment proposed); session lifetime likewise in-memory — H6.]*
+- Emails are fictional `example.com` addresses, stored lower-case, with stable dummy `id`s; lookups normalize to lower-case anyway. Every seed user has a non-empty `fullName` (the greeting needs one — see H3 for the legacy/missing case). Seed passwords should satisfy the sign-up strength rules so manual testing is consistent. _[A9: owner/Dev Manager to confirm these placeholders, including the full names, or supply preferred demo values (still fictional, still mock-only).]_
+- This is replaceable test data: editing the file changes who can sign in. New registrations and password changes during a session are applied to an in-memory copy only and are lost on page reload; the JSON file itself is never written to. _[Assumptions A7 (registrations) and C7 (password changes, same treatment proposed); session lifetime likewise in-memory — H6.]_
 
 ## Accessibility
 
@@ -335,7 +360,7 @@ Tests are colocated `*.spec.ts` files (Vitest, as today), stubbing the mock auth
 
 - Full Name: empty or all-whitespace → required; ` Jane Doe` and `Jane Doe ` → whitespace error (rejected, never trimmed); `Jane Doe` and `Mary Jane Watson` (internal spaces) pass; the accepted value is kept verbatim (no trim/case change) for storage and greeting.
 - Username: empty or all-whitespace → required; `not-an-email` → valid-email; ` user@example.com` and `user@example.com ` → whitespace error (rejected, never trimmed); valid address passes; mixed-case valid address passes and normalizes to lower-case for lookup.
-- Password (Sign Up, New Password, Confirm fields): 7 characters → length error, 8 characters passes length; no special character (letters/digits/internal space only) → special-character error; each of `!`, `@`, `#` satisfies it; leading/trailing whitespace → whitespace error on *every* password field, including Current Password and Confirm New Password; internal space allowed; all-whitespace → required.
+- Password (Sign Up, New Password, Confirm fields): 7 characters → length error, 8 characters passes length; no special character (letters/digits/internal space only) → special-character error; each of `!`, `@`, `#` satisfies it; leading/trailing whitespace → whitespace error on _every_ password field, including Current Password and Confirm New Password; internal space allowed; all-whitespace → required.
 - Confirm password (both pairs): empty → required; differs → mismatch on the confirm field; matches → passes; editing the first password after a match brings the mismatch back; editing confirm to match clears it. Password match is exact/case-sensitive (`Password1!` ≠ `password1!`).
 
 **Dynamic header**
@@ -366,7 +391,7 @@ Tests are colocated `*.spec.ts` files (Vitest, as today), stubbing the mock auth
 - Guard: with no session, navigating to `/account` redirects to `/sign-in` (proposal H5) and renders no profile/Sign Out/Change Password content; with a session it renders.
 - Renders profile details showing the session user's full name and email — and nowhere renders a password; renders the Sign Out button and the Change Password section (Current Password, New Password, Confirm New Password, Update Password, Cancel); no Sign Up/Sign In cross-link.
 - Sign Out: clears the session, restores the logged-out header (Sign Up only), and the guard blocks `/account` again afterwards; no mock logout call is made (assert the service exposes no network logout / pages make no such call).
-- Empty fields, edge whitespace on *any* of the three fields (including Current Password), a new password under 8 characters, and a new password with no special character each show their field messages and do not call `changePassword`.
+- Empty fields, edge whitespace on _any_ of the three fields (including Current Password), a new password under 8 characters, and a new password with no special character each show their field messages and do not call `changePassword`.
 - Confirm New Password differing from New Password (including by case) → mismatch on the confirm field; editing either field re-checks.
 - Current-password mismatch: the mock answers `401 invalid_current_password` → error on the Current Password field, stored password unchanged (the old password still signs in afterwards), session/header unchanged.
 - Success against the mock: correct current password + compliant, matching new password → `200` profile response, stored password replaced in memory, session unchanged (same user still signed in); afterwards the old password fails sign-in with the red mismatch message and the new password succeeds; no response ever contains a password.
@@ -445,7 +470,7 @@ Implementation does **not** start before the mockup human review gate (step 4). 
 1. **Product Owner — plan/spec (this document).** Done when this PR is open for Dev Manager review.
 2. **Dev Manager — review/approval gate.** Review for technical feasibility, **logged-in/logged-out header state management** (session ownership, header re-render on sign-in/sign-out, `/account` guard, greeting interpolation), edge cases, and codebase alignment (routes, Signal Forms pattern, mock service placement, JSON import, test approach); leave notes or update this doc, resolve/accept the A-, C- and H-questions, and explicitly approve to unblock UI/UX.
 3. **UI/UX — interactive mockup.** After Dev Manager approval only: create/refresh the interactive HTML mockup (`registration-feature-mockup.html` or the standard mockups directory) covering **both header states** (logged-out Sign-Up-only; logged-in greeting link) and **all views** — Sign Up (incl. Full Name), Sign In, and User Account with its Change Password section (profile, Sign Out) — including error states (field errors, async-check pending/already-registered, the exact red sign-in mismatch message on a failed login, current-password mismatch, and success states), as separately navigable pages matching `/sign-up`, `/sign-in`, `/account`, with a visibly switchable header state so reviewers can see logged-out vs logged-in. Contrast and keyboard-only pass included.
-4. **Owner + Dev Manager — human review gate.** Pause. Notify the owner and Dev Manager to review the UI/UX mockup. Developers are assigned only after this gate approves the mockup. *[This is the gate the earlier Sign Up/Sign In mockup revision also sits behind for its changes.]*
+4. **Owner + Dev Manager — human review gate.** Pause. Notify the owner and Dev Manager to review the UI/UX mockup. Developers are assigned only after this gate approves the mockup. _[This is the gate the earlier Sign Up/Sign In mockup revision also sits behind for its changes.]_
 5. **Developers — implementation (after gate 4 only).**
    1. Make the shared header auth area dynamic (Sign Up-only when logged out; `Hello, <fullName>` link to `/account` when logged in) and add the `/sign-up`, `/sign-in`, `/account` routes with titles/descriptions, following `app.routes.ts`; add the `/account` guard (redirect to `/sign-in` when signed out) as decided in H5.
    2. Add `mock-auth.service.ts` and `mock-users.json` (exactly 5 seed users shaped `{ id, fullName, email, password }`) per the contract above, including `changePassword`, profile-only responses, the in-memory session, and local-only Sign Out (no logout call). Importing JSON may need `resolveJsonModule` in `tsconfig.app.json` — a small, flagged config change for that implementation PR.
@@ -480,10 +505,10 @@ Change Password questions carried forward (revised for the User Account page):
 - **C2 — Post-change destination (open question, now H2).** See H2 below.
 - **C3 — "Logged-in user" in the mock (largely resolved, remainder open).** Resolved: the mock service holds the in-memory session profile (`{ id, fullName, email }`) set by a successful `login`; Change Password acts on that session user; `/account` is guarded. Still open: whether the change-password request should carry the username explicitly (as in the previous contract) or rely on the service-side session as now proposed, and whether the guard's signed-out redirect target is `/sign-in` (see H5). A real API would derive the user from an authenticated session. Persistence across reload ties to A3/H6.
 - **C4 — Change Password Cancel destination (open question).** Same proposal as A4 (clear + previous page, fallback home)? On `/account`, "previous page" for a signed-in user is typically wherever the greeting was clicked — acceptable, or should Cancel just clear the section and stay on `/account`? Proposal: clear the section and stay on `/account` unless A4 decides otherwise globally.
-- **C5 — Current-password error wording (open question).** Proposal: field error on Current Password, "Your current password is incorrect." Unlike sign-in, saying the *current password* half was wrong is the point of this form — confirm this does not need the sign-in-style single message. Also confirm the form-level service-failure wording ("We could not update your password. Please try again.").
+- **C5 — Current-password error wording (open question).** Proposal: field error on Current Password, "Your current password is incorrect." Unlike sign-in, saying the _current password_ half was wrong is the point of this form — confirm this does not need the sign-in-style single message. Also confirm the form-level service-failure wording ("We could not update your password. Please try again.").
 - **C6 — May the new password equal the current password? (open question)** Not addressed by the owner's stated rules. Proposal: allowed (subject to complexity/match) unless the owner/Dev Manager want a "must differ" rule; if forbidden, the error sits on New Password.
 - **C7 — Persistence of password changes (assumption).** Proposal mirrors A7: password changes apply to the in-memory copy only and are lost on page reload (the JSON file is never written to). Confirm, or persist like registrations if A7 moves to `localStorage`?
-- **C8 — Does Change Password re-apply Sign Up complexity to the *current* password? (assumption)** Proposal: no — the current password is only checked for required/no-edge-whitespace and exact match via the API (a legacy/seed password that breaks today's rules can still be changed *from*). New Password gets full complexity. Confirm.
+- **C8 — Does Change Password re-apply Sign Up complexity to the _current_ password? (assumption)** Proposal: no — the current password is only checked for required/no-edge-whitespace and exact match via the API (a legacy/seed password that breaks today's rules can still be changed _from_). New Password gets full complexity. Confirm.
 
 New dynamic-header / User Account questions:
 

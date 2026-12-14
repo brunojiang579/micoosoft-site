@@ -1,1 +1,50 @@
-.auth-page{max-width:680px;margin:4rem auto;padding:0 1.25rem 4rem}.auth-card{border:1px solid #d6dce5;border-radius:16px;padding:2rem;background:#fff}.auth-card h1{margin-top:0}.auth-card label{display:block;font-weight:600;margin:1rem 0 .35rem}.auth-card input{box-sizing:border-box;width:100%;padding:.8rem;border:1px solid #8d99aa;border-radius:7px;font:inherit}.auth-card button,.auth-card a.action{display:inline-block;margin:1rem .6rem 0 0;padding:.7rem 1.1rem;border:0;border-radius:20px;background:#143b66;color:#fff;font:inherit;text-decoration:none;cursor:pointer}.auth-card .field-error,.error{color:#b42318}.auth-note{color:#4b5563}.auth-card p{line-height:1.55}
+.auth-page {
+  max-width: 680px;
+  margin: 4rem auto;
+  padding: 0 1.25rem 4rem;
+}
+.auth-card {
+  border: 1px solid #d6dce5;
+  border-radius: 16px;
+  padding: 2rem;
+  background: #fff;
+}
+.auth-card h1 {
+  margin-top: 0;
+}
+.auth-card label {
+  display: block;
+  font-weight: 600;
+  margin: 1rem 0 0.35rem;
+}
+.auth-card input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #8d99aa;
+  border-radius: 7px;
+  font: inherit;
+}
+.auth-card button,
+.auth-card a.action {
+  display: inline-block;
+  margin: 1rem 0.6rem 0 0;
+  padding: 0.7rem 1.1rem;
+  border: 0;
+  border-radius: 20px;
+  background: #143b66;
+  color: #fff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.auth-card .field-error,
+.error {
+  color: #b42318;
+}
+.auth-note {
+  color: #4b5563;
+}
+.auth-card p {
+  line-height: 1.55;
+}

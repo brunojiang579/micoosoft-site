@@ -1,1 +1,32 @@
-<section class="auth-page"><div class="auth-card"><h1>Sign In</h1><p class="auth-note">Local-only prototype sign in. This is not secure authentication.</p><form novalidate (submit)="submit($event)"><label for="email">Email username</label><input id="email" type="email" autocomplete="email" [formField]="form.email" />@if(form.email().touched()&&form.email().invalid()){<small class="field-error">{{form.email().errors()[0].message}}</small>}<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" [formField]="form.password" />@if(form.password().touched()&&form.password().invalid()){<small class="field-error">{{form.password().errors()[0].message}}</small>}@if(status()){<p class="error" role="alert">{{status()}}</p>}<button type="submit" [disabled]="busy()">{{busy()?'Signing in…':'Log In'}}</button><a class="action" routerLink="/">Cancel</a></form><p>Not registered yet? <a routerLink="/sign-up">Sign Up</a></p></div></section>
+<section class="auth-page">
+  <div class="auth-card">
+    <h1>Sign In</h1>
+    <p class="auth-note">Local-only prototype sign in. This is not secure authentication.</p>
+    <form novalidate (submit)="submit($event)">
+      <label for="email">Email username</label
+      ><input id="email" type="email" autocomplete="email" [formField]="form.email" />
+      @if (form.email().touched() && form.email().invalid()) {
+        <small class="field-error">{{ form.email().errors()[0].message }}</small>
+      }
+      <label for="password">Password</label
+      ><input
+        id="password"
+        type="password"
+        autocomplete="current-password"
+        [formField]="form.password"
+      />
+      @if (form.password().touched() && form.password().invalid()) {
+        <small class="field-error">{{ form.password().errors()[0].message }}</small>
+      }
+      @if (status()) {
+        <p class="error" role="alert">{{ status() }}</p>
+      }
+      <button type="submit" [disabled]="busy()">{{ busy() ? 'Signing in…' : 'Log In' }}</button><a
+        class="action"
+        routerLink="/"
+        >Cancel</a
+      >
+    </form>
+    <p>Not registered yet? <a routerLink="/sign-up">Sign Up</a></p>
+  </div>
+</section>

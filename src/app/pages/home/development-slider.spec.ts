@@ -9,12 +9,20 @@ describe('DevelopmentSlider interactions', () => {
   beforeEach(() => {
     vi.useFakeTimers();
     motionChange = undefined;
-    vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: (_: string, cb: (e: MediaQueryListEvent) => void) => motionChange = cb, removeEventListener: vi.fn() }));
+    vi.stubGlobal('matchMedia', () => ({
+      matches: false,
+      addEventListener: (_: string, cb: (e: MediaQueryListEvent) => void) => (motionChange = cb),
+      removeEventListener: vi.fn(),
+    }));
     slider = new DevelopmentSlider(sanitizer);
     slider.ngOnInit();
   });
 
-  afterEach(() => { slider.ngOnDestroy(); vi.useRealTimers(); vi.unstubAllGlobals(); });
+  afterEach(() => {
+    slider.ngOnDestroy();
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
 
   it('autoplays every six seconds and pauses when keyboard focus enters', () => {
     vi.advanceTimersByTime(5999);

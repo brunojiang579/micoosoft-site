@@ -1,1 +1,50 @@
-<section class="auth-page"><div class="auth-card"><h1>Your Account</h1><p class="auth-note">Local-only prototype profile. Do not use real credentials; this prototype is not secure.</p>@if(auth.session();as user){<h2>Profile</h2><p><strong>Full Name:</strong> {{user.fullName}}</p><p><strong>Email:</strong> {{user.email}}</p><button type="button" (click)="signOut()">Sign Out</button><h2>Change Password</h2><form novalidate (submit)="submit($event)"><label for="current">Current Password</label><input id="current" type="password" autocomplete="current-password" [formField]="form.currentPassword" />@if(form.currentPassword().touched()&&form.currentPassword().invalid()){<small class="field-error">{{form.currentPassword().errors()[0].message}}</small>}<label for="new">New Password</label><input id="new" type="password" autocomplete="new-password" [formField]="form.newPassword" />@if(form.newPassword().touched()&&form.newPassword().invalid()){<small class="field-error">{{form.newPassword().errors()[0].message}}</small>}<label for="confirm">Confirm New Password</label><input id="confirm" type="password" autocomplete="new-password" [formField]="form.confirmPassword" />@if(form.confirmPassword().touched()&&form.confirmPassword().invalid()){<small class="field-error">{{form.confirmPassword().errors()[0].message}}</small>}<button type="submit" [disabled]="busy()">Update Password</button><button type="button" (click)="modelReset()">Cancel</button></form><p role="status" aria-live="polite">{{status()}}</p>}</div></section>
+<section class="auth-page">
+  <div class="auth-card">
+    <h1>Your Account</h1>
+    <p class="auth-note">
+      Local-only prototype profile. Do not use real credentials; this prototype is not secure.
+    </p>
+    @if (auth.session(); as user) {
+      <h2>Profile</h2>
+      <p><strong>Full Name:</strong> {{ user.fullName }}</p>
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      <button type="button" (click)="signOut()">Sign Out</button>
+      <h2>Change Password</h2>
+      <form novalidate (submit)="submit($event)">
+        <label for="current">Current Password</label
+        ><input
+          id="current"
+          type="password"
+          autocomplete="current-password"
+          [formField]="form.currentPassword"
+        />
+        @if (form.currentPassword().touched() && form.currentPassword().invalid()) {
+          <small class="field-error">{{ form.currentPassword().errors()[0].message }}</small>
+        }
+        <label for="new">New Password</label
+        ><input
+          id="new"
+          type="password"
+          autocomplete="new-password"
+          [formField]="form.newPassword"
+        />
+        @if (form.newPassword().touched() && form.newPassword().invalid()) {
+          <small class="field-error">{{ form.newPassword().errors()[0].message }}</small>
+        }
+        <label for="confirm">Confirm New Password</label
+        ><input
+          id="confirm"
+          type="password"
+          autocomplete="new-password"
+          [formField]="form.confirmPassword"
+        />
+        @if (form.confirmPassword().touched() && form.confirmPassword().invalid()) {
+          <small class="field-error">{{ form.confirmPassword().errors()[0].message }}</small>
+        }
+        <button type="submit" [disabled]="busy()">Update Password</button
+        ><button type="button" (click)="modelReset()">Cancel</button>
+      </form>
+      <p role="status" aria-live="polite">{{ status() }}</p>
+    }
+  </div>
+</section>

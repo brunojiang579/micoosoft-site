@@ -3,11 +3,32 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { sliderArt } from './slider-art';
 
 const slides = [
-  { title: 'Shape the architecture', description: 'Connect the pieces, clarify the boundaries, and make a plan people can build from.', category: 'SYSTEM DESIGN' },
-  { title: 'Make changes visible', description: 'A thoughtful review turns small, clear changes into useful progress.', category: 'CODE REVIEW' },
-  { title: 'Ship with confidence', description: 'A clear path from a checked change to working software in your hands.', category: 'DELIVERY PIPELINE' },
-  { title: 'Turn data into direction', description: 'Bring information into focus so teams can decide what to do next.', category: 'DATA ENGINEERING' },
-  { title: 'Work as one team', description: 'A shared view of the work keeps decisions, owners, and next steps connected.', category: 'TEAM COLLABORATION' },
+  {
+    title: 'Shape the architecture',
+    description:
+      'Connect the pieces, clarify the boundaries, and make a plan people can build from.',
+    category: 'SYSTEM DESIGN',
+  },
+  {
+    title: 'Make changes visible',
+    description: 'A thoughtful review turns small, clear changes into useful progress.',
+    category: 'CODE REVIEW',
+  },
+  {
+    title: 'Ship with confidence',
+    description: 'A clear path from a checked change to working software in your hands.',
+    category: 'DELIVERY PIPELINE',
+  },
+  {
+    title: 'Turn data into direction',
+    description: 'Bring information into focus so teams can decide what to do next.',
+    category: 'DATA ENGINEERING',
+  },
+  {
+    title: 'Work as one team',
+    description: 'A shared view of the work keeps decisions, owners, and next steps connected.',
+    category: 'TEAM COLLABORATION',
+  },
 ] as const;
 
 @Component({
@@ -41,9 +62,15 @@ export class DevelopmentSlider implements OnInit, OnDestroy {
     this.clearTimer();
   }
 
-  protected get slide() { return slides[this.index()]; }
-  protected get liveMode(): 'off' | 'polite' { return this.paused() ? 'polite' : 'off'; }
-  protected get count(): string { return `0${this.index() + 1} / 05 · ${this.slide.category}`; }
+  protected get slide() {
+    return slides[this.index()];
+  }
+  protected get liveMode(): 'off' | 'polite' {
+    return this.paused() ? 'polite' : 'off';
+  }
+  protected get count(): string {
+    return `0${this.index() + 1} / 05 · ${this.slide.category}`;
+  }
 
   protected setSlide(next: number): void {
     this.index.set((next + slides.length) % slides.length);
